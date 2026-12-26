@@ -22,7 +22,7 @@ class DashboardRequest extends CattrFormRequest
             'projects' => 'nullable|exists:projects,id|array',
             'start_at' => 'required|date',
             'end_at' => 'required|date',
-            'user_timezone' => 'required|timezone',
+            'user_timezone' => 'required|timezone:all_with_bc',
             'sort_column' => ['nullable', new Enum(DashboardSortBy::class)],
             'sort_direction' => ['nullable', new Enum(SortDirection::class)],
         ];

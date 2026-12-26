@@ -43,8 +43,8 @@ x-logging: &logging
   # the default json-file driver grows until the disk is full.
   driver: json-file
   options:
-    max-size: "10m"
-    max-file: "3"
+    max-size: '10m'
+    max-file: '3'
 
 services:
   app:
@@ -58,7 +58,7 @@ services:
     env_file:
       - .env
     ports:
-      - "${APP_PORT:-8080}:8080"
+      - '${APP_PORT:-8080}:8080'
     mem_limit: ${APP_MEM_LIMIT:-560m}
     logging: *logging
 

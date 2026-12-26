@@ -40,6 +40,15 @@ class UpdateTest extends TestCase
         $response->assertValidationError();
     }
 
+    public function test_accepts_legacy_timezone_alias(): void
+    {
+        $response = $this->actingAs($this->admin)->patchJson(self::URI, [
+            'timezone' => 'Asia/Saigon',
+        ]);
+
+        $response->assertNoContent();
+    }
+
     public function test_index_as_user(): void
     {
         $response = $this->actingAs($this->user)->patchJson(self::URI);

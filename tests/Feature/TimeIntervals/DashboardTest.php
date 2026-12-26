@@ -62,6 +62,24 @@ class DashboardTest extends TestCase
         $this->assertSame($expectedDuration, (int) $userIntervals->sum('durationAtSelectedPeriod'));
     }
 
+    public function test_accepts_legacy_timezone_alias(): void
+    {
+        $this->requestData['user_timezone'] = 'Asia/Saigon';
+
+        $response = $this->actingAs($this->admin)->postJson(self::URI, $this->requestData);
+
+        $response->assertOk();
+    }
+
+    public function test_rejects_unknown_timezone(): void
+    {
+        $this->requestData['user_timezone'] = 'Mars/Olympus';
+
+        $response = $this->actingAs($this->admin)->postJson(self::URI, $this->requestData);
+
+        $response->assertValidationError();
+    }
+
     public function test_unauthorized(): void
     {
         $response = $this->postJson(self::URI, $this->requestData);

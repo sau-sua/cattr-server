@@ -18,7 +18,7 @@ class UpdateCompanySettingsRequest extends CattrFormRequest
     public function _rules(): array
     {
         return [
-            'timezone' => 'sometimes|required|timezone',
+            'timezone' => 'sometimes|required|timezone:all_with_bc',
             'work_time' => 'sometimes|int',
             'auto_thinning' => 'sometimes|boolean',
             'screenshots_state' => ['sometimes', 'required', new Enum(ScreenshotsState::class)],
